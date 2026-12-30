@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+release/
+*.log
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+.env
+.env.local
+.DS_Store
+Thumbs.db

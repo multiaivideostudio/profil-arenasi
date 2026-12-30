@@ -1,0 +1,25 @@
+{
+  "name": "profil-arenasi",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PROFİL ARENASI - TikTok LIVE otomatik yarışma sistemi",
+  "workspaces": [
+    "shared",
+    "server",
+    "web",
+    "electron"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "build:shared": "npm run build -w shared",
+    "build:server": "npm run build -w server",
+    "build:web": "npm run build -w web",
+    "build": "npm run build:shared && npm run build:server && npm run build:web",
+    "electron:dev": "npm run dev -w electron",
+    "package:win": "npm run build && npm run package -w electron"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

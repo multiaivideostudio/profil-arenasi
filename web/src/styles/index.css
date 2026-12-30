@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-arena-black text-white font-body;
+  }
+  /* Font yüklenemezse (internet yok) zarif şekilde sans-serif'e düşer. */
+  .font-display {
+    font-family: "Orbitron", "Segoe UI", sans-serif;
+  }
+}
+
+@layer components {
+  /* ---- Overlay 1080x1920 sabit tasarım tuvali, OBS Browser Source boyutuna
+     göre scale() ile ortalanır (bkz. overlay/ScaledCanvas.tsx). ---- */
+  .design-canvas {
+    width: 1080px;
+    height: 1920px;
+  }
+
+  .glass-panel {
+    @apply bg-arena-panel/80 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  .metal-frame {
+    position: relative;
+    border: 2px solid transparent;
+    border-image: linear-gradient(135deg, #e7ecff, #8d96c4 35%, #e7ecff 55%, #5b6291 100%) 1;
+    background: linear-gradient(180deg, rgba(27, 23, 46, 0.94), rgba(7, 7, 17, 0.97));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .section-heading {
+    @apply font-display font-bold tracking-widest text-xs text-arena-metal;
+  }
+
+  .metallic-text {
+    background: linear-gradient(100deg, #8d96c4 0%, #ffffff 25%, #e7ecff 40%, #8d96c4 55%, #ffffff 75%, #8d96c4 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6));
+    animation: shimmer 5s linear infinite;
+  }
+
+  .neon-text-blue {
+    color: #5fc2ff;
+    text-shadow: 0 0 8px rgba(8, 123, 255, 0.9), 0 0 26px rgba(8, 123, 255, 0.5);
+  }
+
+  .neon-text-pink {
+    color: #ff8cdd;
+    text-shadow: 0 0 8px rgba(255, 40, 184, 0.9), 0 0 26px rgba(255, 40, 184, 0.5);
+  }
+
+  .neon-text-gold {
+    color: #ffd98a;
+    text-shadow: 0 0 8px rgba(255, 194, 71, 0.95), 0 0 26px rgba(232, 163, 23, 0.55);
+  }
+
+  .neon-text-purple {
+    color: #dca3ff;
+    text-shadow: 0 0 8px rgba(160, 32, 240, 0.9), 0 0 26px rgba(160, 32, 240, 0.5);
+  }
+
+  .avatar-ring-blue {
+    @apply rounded-full border-[3px] border-arena-blue shadow-neon-blue;
+  }
+
+  .avatar-ring-pink {
+    @apply rounded-full border-[3px] border-arena-pink shadow-neon-pink;
+  }
+
+  .avatar-ring-gold {
+    @apply rounded-full border-[3px] border-arena-gold shadow-neon-gold;
+  }
+
+  .avatar-ring-purple {
+    @apply rounded-full border-[3px] border-arena-purple shadow-neon-purple;
+  }
+
+  /* ---- Arkaplan: huzmeli neon ışıklar + hafif dijital parçacıklar ---- */
+  .bg-arena-scene {
+    background-color: #070711;
+    background-image: radial-gradient(ellipse 70% 50% at 0% 20%, rgba(8, 123, 255, 0.28), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 100% 30%, rgba(255, 40, 184, 0.24), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 75%, rgba(160, 32, 240, 0.22), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 0% 80%, rgba(8, 123, 255, 0.16), transparent 60%),
+      linear-gradient(180deg, #070711 0%, #0b0818 50%, #070711 100%);
+  }
+
+  /* Yumuşak, bulanık ışık huzmeleri (çizgili desen yerine) - sahneye derinlik katar. */
+  .bg-ray-left {
+    position: absolute;
+    width: 500px;
+    height: 1400px;
+    left: -160px;
+    top: -120px;
+    background: linear-gradient(180deg, rgba(8, 123, 255, 0.32), rgba(8, 123, 255, 0.05) 60%, transparent);
+    filter: blur(60px);
+    transform: rotate(18deg);
+    animation: drift-slow 12s ease-in-out infinite;
+  }
+
+  .bg-ray-right {
+    position: absolute;
+    width: 500px;
+    height: 1300px;
+    right: -160px;
+    top: -60px;
+    background: linear-gradient(180deg, rgba(255, 40, 184, 0.3), rgba(160, 32, 240, 0.08) 55%, transparent);
+    filter: blur(60px);
+    transform: rotate(-18deg);
+    animation: drift-slow 14s ease-in-out infinite reverse;
+  }
+
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 10%, transparent 90%, rgba(0, 0, 0, 0.6) 100%),
+      radial-gradient(ellipse 80% 60% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
+  }
+
+  .divider-gem {
+    @apply flex items-center justify-center gap-3 w-full px-10;
+  }
+  .divider-gem::before,
+  .divider-gem::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #8d96c4, transparent);
+  }
+}

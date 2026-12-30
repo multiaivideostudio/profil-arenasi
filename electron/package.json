@@ -1,0 +1,35 @@
+{
+  "name": "@profil-arenasi/electron",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "tsc -p tsconfig.json && electron .",
+    "build": "tsc -p tsconfig.json",
+    "package": "electron-builder"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.3"
+  },
+  "build": {
+    "appId": "com.profilarenasi.app",
+    "productName": "Profil Arenasi",
+    "files": ["dist/**/*"],
+    "extraResources": [
+      { "from": "../server/dist", "to": "server/dist" },
+      { "from": "../server/package.json", "to": "server/package.json" },
+      { "from": "../server/node_modules", "to": "server/node_modules" },
+      { "from": "../web/dist", "to": "web/dist" }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "directories": {
+      "output": "release"
+    }
+  }
+}
