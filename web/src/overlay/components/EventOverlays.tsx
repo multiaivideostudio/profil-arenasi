@@ -45,7 +45,7 @@ export function EventOverlays({ lastEvent }: { lastEvent: TimedServerEvent | nul
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`animate-float-up px-4 py-1.5 rounded-full glass-panel text-xs font-body ${
+            className={`animate-float-up px-5 py-2 rounded-full glass-panel text-base font-body ${
               t.kind === "vote" ? "neon-text-blue" : "neon-text-purple"
             }`}
           >
@@ -57,18 +57,17 @@ export function EventOverlays({ lastEvent }: { lastEvent: TimedServerEvent | nul
       {eliteEvent && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm rounded-[20px]">
           <div className="flex flex-col items-center gap-4 animate-pop-in">
-            <div className="font-display text-sm tracking-[0.5em] neon-text-gold">ELİT GİRİŞ</div>
+            <div className="font-display text-xl tracking-[0.5em] neon-text-gold">ELİT GİRİŞ</div>
             <Avatar
               src={eliteEvent.contestant.profilePictureUrl}
               name={eliteEvent.contestant.nickname}
               size={220}
-             
               className="avatar-ring-gold"
             />
-            <div className="font-display text-4xl font-black neon-text-gold drop-shadow-[0_0_24px_rgba(255,194,71,0.9)] text-center px-8">
+            <div className="font-display text-5xl font-black neon-text-gold drop-shadow-[0_0_24px_rgba(255,194,71,0.9)] text-center px-8">
               {eliteEvent.contestant.nickname}
             </div>
-            <div className="text-white/50 font-body">@{eliteEvent.contestant.username}</div>
+            <div className="text-white/50 font-body text-lg">@{eliteEvent.contestant.username}</div>
           </div>
         </div>
       )}
