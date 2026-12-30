@@ -3,8 +3,12 @@ import { useEffect, useState, type ReactNode } from "react";
 const DESIGN_W = 1080;
 const DESIGN_H = 1920;
 
-// OBS Browser Source her boyutta eklenebilir; tasarım her zaman 1080x1920
-// sabit tuvalde yapılır ve gerçek pencereye sığacak şekilde ölçeklenir.
+// OBS/TikTok Bağlantı kaynağı her boyutta eklenebilir ve gerçek iç çözünürlüğü
+// (genişlik/yükseklik) elle ayarlanmadıkça 1080x1920'den farklı/yanlış oranlı
+// olabilir. Tasarım sabit 1080x1920 tuvalde yapılır ve pencereyi TAM KAPLAYACAK
+// şekilde ölçeklenir (Math.max = "cover"): pencere oranı 9:16'dan farklıysa
+// kenarlardan taşan kısım kırpılır (overflow:hidden) ama asla boş/siyah
+// kenarlık (letterbox) kalmaz.
 // NOT: transform:scale() elementin yerleşim (layout) boyutunu DEĞİŞTİRMEZ -
 // bu yüzden merkezleme flexbox ile değil, mutlak konumlandırma + negatif
 // margin (yarı genişlik/yükseklik) ile yapılır; scale merkez etrafında
@@ -16,7 +20,7 @@ export function ScaledCanvas({ children }: { children: ReactNode }) {
     function recompute() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      setScale(Math.min(vw / DESIGN_W, vh / DESIGN_H));
+      setScale(Math.max(vw / DESIGN_W, vh / DESIGN_H));
     }
     recompute();
     window.addEventListener("resize", recompute);
