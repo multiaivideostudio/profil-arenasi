@@ -9,7 +9,7 @@ export function GlobalLeaderboardPanel({ entries }: { entries: GlobalLeaderboard
   return (
     <div className="w-[270px] metal-frame rounded-2xl flex flex-col shadow-neon-blue overflow-hidden">
       <div className="px-3 py-2.5 border-b border-white/10 flex items-center justify-center gap-1.5">
-        <span className="text-sm">🏆</span>
+        <span className="icon-badge">🏆</span>
         <span className="font-display font-bold tracking-widest text-xs neon-text-blue">GLOBAL SIRALAMA</span>
       </div>
       <div className="flex flex-col gap-1 px-2.5 py-2">

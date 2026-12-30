@@ -39,6 +39,7 @@ export function OverlayApp() {
     <ScaledCanvas>
       <div className="bg-ray-left" />
       <div className="bg-ray-right" />
+      <div className="bg-sparkles" />
       <div className="bg-vignette" />
 
       <div className="relative flex flex-col h-full gap-5 pt-1 pb-3">

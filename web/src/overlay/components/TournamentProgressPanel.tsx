@@ -22,7 +22,7 @@ export function TournamentProgressPanel({ contest }: { contest: ContestState }) 
   return (
     <div className="mx-8 metal-frame rounded-2xl px-5 py-4 flex flex-col gap-3">
       <div className="flex items-center gap-2 justify-center">
-        <span className="text-lg">🏆</span>
+        <span className="icon-badge">🏆</span>
         <span className="font-display font-bold tracking-widest text-sm text-arena-metal">TURNUVA SÜRECİ</span>
       </div>
       <div className="flex items-center justify-center flex-wrap gap-x-1 gap-y-3">

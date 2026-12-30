@@ -6,7 +6,7 @@ export function PreviousKingPanel({ king }: { king: PreviousKingState }) {
   return (
     <div className="flex-1 metal-frame rounded-2xl px-4 py-3 flex flex-col items-center gap-1 shadow-neon-gold min-w-0">
       <div className="flex items-center gap-1.5">
-        <span className="text-sm">👑</span>
+        <span className="icon-badge">👑</span>
         <span className="font-display font-bold tracking-widest text-[11px] text-arena-gold">
           ÖNCEKİ OYUNUN KRALI
         </span>

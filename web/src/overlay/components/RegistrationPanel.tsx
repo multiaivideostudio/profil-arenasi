@@ -20,7 +20,7 @@ export function RegistrationPanel({
     <div className="mx-8 metal-frame rounded-2xl px-6 py-4 flex flex-col gap-2 shadow-neon-blue">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-xl">👥</span>
+          <span className="icon-badge">👥</span>
           <span className="font-display font-bold tracking-widest text-sm text-arena-metal">
             YARIŞMACI KAYDI
           </span>

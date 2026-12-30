@@ -13,7 +13,7 @@ export function RecentGiftsPanel({ gifts }: { gifts: RecentGiftEntry[] }) {
   return (
     <div className="flex-[1.3] metal-frame rounded-2xl px-4 py-3 flex flex-col gap-2 min-w-0">
       <div className="flex items-center gap-2">
-        <span className="text-base">🎁</span>
+        <span className="icon-badge">🎁</span>
         <span className="font-display font-bold tracking-widest text-xs text-arena-metal">SON HEDİYELER</span>
       </div>
       <div className="flex flex-col gap-1.5 overflow-hidden">
