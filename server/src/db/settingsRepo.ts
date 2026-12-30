@@ -22,6 +22,7 @@ export function defaultSettings(): AppSettings {
       giftId: null,
       giftName: null,
       coinValue: null,
+      imageUrl: null,
       pointsPerUnit: 1,
     })),
     soundEnabled: true,

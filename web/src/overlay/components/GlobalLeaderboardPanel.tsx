@@ -7,7 +7,7 @@ const MEDAL_RING = ["avatar-ring-gold", "", ""];
 
 export function GlobalLeaderboardPanel({ entries }: { entries: GlobalLeaderboardEntry[] }) {
   return (
-    <div className="w-[310px] metal-frame rounded-2xl flex flex-col shadow-neon-blue overflow-hidden">
+    <div className="w-full metal-frame rounded-2xl flex flex-col shadow-neon-blue overflow-hidden">
       <div className="px-3 py-3 border-b border-white/10 flex items-center justify-center gap-1.5">
         <span className="icon-badge">🏆</span>
         <span className="font-display font-bold tracking-widest text-sm neon-text-blue">GLOBAL SIRALAMA</span>

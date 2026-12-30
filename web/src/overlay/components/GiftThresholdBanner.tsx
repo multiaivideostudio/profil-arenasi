@@ -25,7 +25,11 @@ export function GiftThresholdBanner({
     <div
       className={`mx-8 flex items-center justify-center gap-3 rounded-full border-2 bg-black/50 px-6 py-3 ${toneClasses}`}
     >
-      <span className="text-2xl">{ICONS[role] ?? "🎁"}</span>
+      {mapping?.imageUrl ? (
+        <img src={mapping.imageUrl} alt="" className="w-8 h-8 object-contain drop-shadow-[0_0_6px_rgba(255,194,71,0.6)]" />
+      ) : (
+        <span className="text-2xl">{ICONS[role] ?? "🎁"}</span>
+      )}
       <span className="font-display font-bold tracking-widest text-lg">{label}</span>
       <span className="flex items-center gap-1 font-display font-bold text-lg text-arena-gold">
         <span>🪙</span>

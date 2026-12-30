@@ -19,6 +19,7 @@ export interface GiftMapping {
   giftId: number | null;
   giftName: string | null;
   coinValue: number | null; // TikTok kataloğundaki gerçek jeton (coin) maliyeti - bilgi amaçlı
+  imageUrl: string | null; // TikTok kataloğundaki gerçek hediye görseli - overlay'de gösterilir
   pointsPerUnit: number; // bu hediyenin 1 adedi kaç oy/puan verir - admin tarafından ayarlanır (vote_left/vote_right için anlamlı)
 }
 

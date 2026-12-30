@@ -32,7 +32,6 @@ export function OverlayApp() {
   const serverOffsetMs = state.serverTimeMs - Date.now();
   const { contest } = state;
   const hasActiveMatch = contest.currentMatchId !== null && contest.phase !== "champion";
-  const showWaitingGrid = contest.phase === "registration" || contest.phase === "idle" || contest.phase === "stopped";
   const showChampion = contest.phase === "champion";
 
   return (
@@ -42,44 +41,56 @@ export function OverlayApp() {
       <div className="bg-sparkles" />
       <div className="bg-vignette" />
 
-      <div className="relative flex flex-col h-full gap-5 pt-1 pb-3">
+      <div className="relative flex flex-col h-full gap-4 pt-1 pb-3">
         <HeaderLogo tiktokStatus={state.tiktokStatus} />
 
         <div className="divider-gem">
           <span className="text-arena-gold text-xs drop-shadow-[0_0_6px_rgba(255,194,71,0.9)]">◆</span>
         </div>
 
-        <RegistrationPanel contest={contest} settings={state.settings} serverOffsetMs={serverOffsetMs} />
+        <div className="relative flex-1 min-h-0 flex gap-4 px-6">
+          {/* SOL: ANA İÇERİK */}
+          <div className="flex-1 min-w-0 flex flex-col gap-4">
+            {hasActiveMatch ? (
+              <div className="relative flex-1 min-h-0 flex flex-col items-center justify-center gap-5">
+                <ContestantsVsRow contest={contest} />
+                <VotePanelsRow contest={contest} settings={state.settings} serverOffsetMs={serverOffsetMs} />
 
-        <GiftThresholdBanner settings={state.settings} role="elite" label="ELİT GİRİŞ" tone="purple" />
+                <div className="absolute left-0 bottom-0 w-[230px]">
+                  <PreviousKingPanel king={state.previousKing} />
+                </div>
+              </div>
+            ) : (
+              <>
+                <RegistrationPanel contest={contest} settings={state.settings} serverOffsetMs={serverOffsetMs} />
 
-        <div className="relative flex-1 min-h-0 flex items-center justify-center">
-          {showChampion ? (
-            <ChampionScreen contest={contest} />
-          ) : showWaitingGrid ? (
-            <RegistrationWaitingGrid contest={contest} />
-          ) : (
-            <ContestantsVsRow contest={contest} />
-          )}
+                <GiftThresholdBanner settings={state.settings} role="elite" label="ELİT GİRİŞ" tone="purple" />
 
-          <div className="absolute top-0 right-6">
+                <div className="relative flex-1 min-h-0 flex items-center justify-center">
+                  {showChampion ? <ChampionScreen contest={contest} /> : <RegistrationWaitingGrid contest={contest} />}
+                </div>
+
+                <GiftThresholdBanner settings={state.settings} role="king" label="KRAL HAKKI" tone="gold" />
+
+                <TournamentProgressPanel contest={contest} />
+
+                <div className="flex gap-4">
+                  <RecentGiftsPanel gifts={state.recentGifts} />
+                  <PreviousKingPanel king={state.previousKing} />
+                </div>
+
+                <div className="flex-1 flex items-end justify-center overflow-hidden min-h-[60px]">
+                  <PodiumGlow />
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* SAĞ: KALICI GLOBAL SIRALAMA SÜTUNU — hiçbir fazda ana içerikle çakışmaz */}
+          <div className="w-px bg-gradient-to-b from-transparent via-arena-gold/30 to-transparent" />
+          <div className="w-[270px] flex-shrink-0 pt-1">
             <GlobalLeaderboardPanel entries={state.globalLeaderboard} />
           </div>
-        </div>
-
-        {hasActiveMatch && <VotePanelsRow contest={contest} serverOffsetMs={serverOffsetMs} />}
-
-        <GiftThresholdBanner settings={state.settings} role="king" label="KRAL HAKKI" tone="gold" />
-
-        <TournamentProgressPanel contest={contest} />
-
-        <div className="flex gap-4 px-8">
-          <RecentGiftsPanel gifts={state.recentGifts} />
-          <PreviousKingPanel king={state.previousKing} />
-        </div>
-
-        <div className="flex-1 flex items-end justify-center overflow-hidden min-h-[80px]">
-          <PodiumGlow />
         </div>
 
         <EventOverlays lastEvent={lastEvent} />

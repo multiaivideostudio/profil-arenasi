@@ -292,7 +292,14 @@ export class ContestEngine {
   private resolveDemoMapping(event: NormalizedGiftEvent): GiftMapping | undefined {
     const role = DEMO_GIFT_ROLE_MAP[event.giftId];
     if (!role) return undefined;
-    return { role, giftId: event.giftId, giftName: event.giftName, coinValue: event.coinValue, pointsPerUnit: 1 };
+    return {
+      role,
+      giftId: event.giftId,
+      giftName: event.giftName,
+      coinValue: event.coinValue,
+      imageUrl: null,
+      pointsPerUnit: 1,
+    };
   }
 
   // ---------------------------------------------------------------------

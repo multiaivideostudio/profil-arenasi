@@ -68,7 +68,12 @@ export function GiftMappingPanel({
 
       <div className="flex flex-col gap-3">
         {settings.giftMappings.map((mapping) => (
-          <div key={mapping.role} className="grid grid-cols-[1fr_1fr_100px] gap-3 items-end bg-black/20 p-3 rounded-lg">
+          <div key={mapping.role} className="grid grid-cols-[32px_1fr_1fr_100px] gap-3 items-end bg-black/20 p-3 rounded-lg">
+            {mapping.imageUrl ? (
+              <img src={mapping.imageUrl} alt="" className="w-8 h-8 rounded-md object-contain bg-black/30" />
+            ) : (
+              <div className="w-8 h-8" />
+            )}
             <Field label={ROLE_LABELS[mapping.role]}>
               {catalog.length > 0 ? (
                 <select
@@ -80,6 +85,7 @@ export function GiftMappingPanel({
                       giftId: gift?.giftId ?? null,
                       giftName: gift?.giftName ?? null,
                       coinValue: gift?.coinValue ?? null,
+                      imageUrl: gift?.imageUrl ?? null,
                     });
                   }}
                 >
