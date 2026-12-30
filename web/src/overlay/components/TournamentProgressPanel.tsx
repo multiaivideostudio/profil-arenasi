@@ -23,7 +23,7 @@ export function TournamentProgressPanel({ contest }: { contest: ContestState }) 
     <div className="mx-8 metal-frame rounded-2xl px-5 py-4 flex flex-col gap-3">
       <div className="flex items-center gap-2 justify-center">
         <span className="icon-badge">🏆</span>
-        <span className="font-display font-bold tracking-widest text-sm text-arena-metal">TURNUVA SÜRECİ</span>
+        <span className="font-display font-bold tracking-widest text-lg text-arena-metal">TURNUVA SÜRECİ</span>
       </div>
       <div className="flex items-center justify-center flex-wrap gap-x-1 gap-y-3">
         {contest.contestants.map((c, i) => {
@@ -32,23 +32,23 @@ export function TournamentProgressPanel({ contest }: { contest: ContestState }) 
             <div key={c.id} className="flex items-center">
               <div className="flex flex-col items-center gap-0.5">
                 <div
-                  className={`relative w-11 h-11 rounded-full border-2 flex items-center justify-center ${RING[state]}`}
+                  className={`relative w-14 h-14 rounded-full border-2 flex items-center justify-center ${RING[state]}`}
                 >
                   {state === "champion" ? (
-                    <span className="text-lg">👑</span>
+                    <span className="text-2xl">👑</span>
                   ) : state === "eliminated" ? (
-                    <span className="text-arena-danger font-black text-lg">✕</span>
+                    <span className="text-arena-danger font-black text-2xl">✕</span>
                   ) : (
-                    <span className="text-white/80 text-xs font-display font-bold">{i + 1}</span>
+                    <span className="text-white/80 text-base font-display font-bold">{i + 1}</span>
                   )}
                 </div>
               </div>
-              {i < contest.contestants.length - 1 && <span className="text-white/35 mx-0.5 font-bold">›</span>}
+              {i < contest.contestants.length - 1 && <span className="text-white/35 mx-0.5 font-bold text-xl">›</span>}
             </div>
           );
         })}
         {contest.contestants.length === 0 && (
-          <span className="text-white/30 text-sm font-body">Henüz yarışmacı yok</span>
+          <span className="text-white/30 text-base font-body">Henüz yarışmacı yok</span>
         )}
       </div>
     </div>

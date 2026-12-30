@@ -31,10 +31,10 @@ function Slot({
           </div>
         )}
       </div>
-      <div className={`font-display font-bold text-2xl ${nameColor} text-center px-2 max-w-[320px] truncate`}>
+      <div className={`font-display font-bold text-3xl ${nameColor} text-center px-2 max-w-[320px] truncate`}>
         @{contestant?.username ?? "oyuncu_bekleniyor"}
       </div>
-      <div className="font-display font-black text-4xl text-arena-metal tabular-nums">{score}</div>
+      <div className="font-display font-black text-5xl text-arena-metal tabular-nums">{score}</div>
     </div>
   );
 }

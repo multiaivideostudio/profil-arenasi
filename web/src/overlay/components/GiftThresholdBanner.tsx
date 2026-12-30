@@ -23,11 +23,11 @@ export function GiftThresholdBanner({
 
   return (
     <div
-      className={`mx-8 flex items-center justify-center gap-3 rounded-full border-2 bg-black/50 px-6 py-2.5 ${toneClasses}`}
+      className={`mx-8 flex items-center justify-center gap-3 rounded-full border-2 bg-black/50 px-6 py-3 ${toneClasses}`}
     >
-      <span className="text-xl">{ICONS[role] ?? "🎁"}</span>
-      <span className="font-display font-bold tracking-widest text-sm">{label}</span>
-      <span className="flex items-center gap-1 font-display font-bold text-sm text-arena-gold">
+      <span className="text-2xl">{ICONS[role] ?? "🎁"}</span>
+      <span className="font-display font-bold tracking-widest text-lg">{label}</span>
+      <span className="flex items-center gap-1 font-display font-bold text-lg text-arena-gold">
         <span>🪙</span>
         {coinValue != null ? `${coinValue} JETON` : "AYARLANMADI"}
       </span>

@@ -14,7 +14,7 @@ export function HeaderLogo({ tiktokStatus }: { tiktokStatus: TikTokConnectionSta
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
         </span>
-        <span className="font-display font-bold text-sm tracking-widest text-white">
+        <span className="font-display font-bold text-base tracking-widest text-white">
           {isLive ? "CANLI" : "BAĞLANTI YOK"}
         </span>
       </div>

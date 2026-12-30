@@ -21,20 +21,20 @@ export function RegistrationPanel({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="icon-badge">👥</span>
-          <span className="font-display font-bold tracking-widest text-sm text-arena-metal">
+          <span className="font-display font-bold tracking-widest text-lg text-arena-metal">
             YARIŞMACI KAYDI
           </span>
         </div>
-        <span className="font-display text-xs tracking-widest text-white/50">
+        <span className="font-display text-base tracking-widest text-white/60">
           {normalCount}/{capacity} KATILIMCI
         </span>
       </div>
       <div className="flex items-center justify-center">
-        <span className="font-display font-black text-5xl neon-text-blue tabular-nums">
+        <span className="font-display font-black text-6xl neon-text-blue tabular-nums">
           {isOpen ? formatMmSs(remaining) : "--:--"}
         </span>
       </div>
-      <div className="h-3 rounded-full bg-black/40 overflow-hidden border border-white/10">
+      <div className="h-4 rounded-full bg-black/40 overflow-hidden border border-white/10">
         <div
           className="h-full bg-gradient-to-r from-arena-blue via-arena-purple to-arena-pink transition-all duration-500"
           style={{ width: `${pct}%` }}

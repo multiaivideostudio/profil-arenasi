@@ -72,12 +72,12 @@
 
   .icon-badge {
     @apply inline-flex items-center justify-center rounded-full flex-shrink-0;
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
     background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.18), rgba(141, 150, 196, 0.12) 70%);
     border: 1px solid rgba(231, 236, 255, 0.35);
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 0 8px rgba(0, 0, 0, 0.3);
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .section-heading {
